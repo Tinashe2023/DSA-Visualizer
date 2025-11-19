@@ -1,0 +1,5 @@
+{
+  "name": "DSA Visualizer & Builder",
+  "description": "A comprehensive interactive workspace to build, visualize, and validate Data Structures (BST, AVL, Heaps) and Algorithms with AI-powered feedback.",
+  "requestFramePermissions": []
+}
