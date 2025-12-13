@@ -1,0 +1,23 @@
+{
+    "name": "eduforge",
+    "version": "1.0.0",
+    "private": true,
+    "description": "EduForge - Gamified Education Platform",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev:backend": "cd backend && npm run dev",
+        "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+        "build": "cd frontend && npm run build && cd ../backend && npm run build",
+        "db:up": "docker-compose up -d",
+        "db:down": "docker-compose down",
+        "db:logs": "docker-compose logs -f"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=9.0.0"
+    }
+}
