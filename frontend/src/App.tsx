@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { TreeBuilder } from './components/TreeBuilder';
 import { GraphVisualizer } from './components/GraphVisualizer';
 import { HashTableVisualizer } from './components/HashTableVisualizer';
+import { QuantumEntanglementVisualizer } from './components/QuantumEntanglementVisualizer';
 import { Button } from './components/ui/button';
 import { Toaster } from './components/ui/sonner';
-import { TreePine, Network, Hash } from 'lucide-react';
+import { TreePine, Network, Hash, Atom } from 'lucide-react';
 
-type Mode = 'tree' | 'graph' | 'hash';
+type Mode = 'tree' | 'graph' | 'hash' | 'quantum';
 
 export default function App() {
   const [mode, setMode] = useState<Mode>('tree');
@@ -49,6 +50,14 @@ export default function App() {
             <Hash className="w-5 h-5" />
             Hash Table
           </Button>
+          <Button
+            onClick={() => setMode('quantum')}
+            variant={mode === 'quantum' ? 'default' : 'outline'}
+            className="flex items-center gap-2"
+          >
+            <Atom className="w-5 h-5" />
+            Quantum
+          </Button>
         </div>
 
         {/* Content */}
@@ -56,6 +65,7 @@ export default function App() {
           {mode === 'tree' && <TreeBuilder />}
           {mode === 'graph' && <GraphVisualizer />}
           {mode === 'hash' && <HashTableVisualizer />}
+          {mode === 'quantum' && <QuantumEntanglementVisualizer />}
         </div>
       </div>
     </div>
